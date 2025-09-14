@@ -1,13 +1,24 @@
 import http, { Server } from "http";
 import app from "./app";
 import dotenv from "dotenv";
+import prisma from "./config/db";
 
 dotenv.config();
 
 let server: Server | null = null;
+async function connectToDb() {
+  try {
+    await prisma.$connect()
+    console.log('db connected')
 
+  } catch (error) {
+    console.log(error,"db connection failed")
+    process.exit(1)
+  }
+}
 async function startServer() {
   try {
+    await connectToDb()
     server = http.createServer(app);
     server.listen(process.env.PORT, () => {
       console.log(`🚀 Server is running on port ${process.env.PORT}`);
@@ -30,6 +41,7 @@ async function gracefulShutdown(signal: string) {
   if (server) {
     server.close(async () => {
       console.log("✅ HTTP server closed.");
+      
 
       try {
         console.log("Server shutdown complete.");
