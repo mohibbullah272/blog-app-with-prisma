@@ -2,6 +2,7 @@ import compression from "compression";
 import cors from "cors";
 import express from "express";
 import { userRouter } from "./modules/user/user.route";
+import { postRouter } from "./modules/posts/post.route";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(
   })
 );
 app.use('/api/user',userRouter)
+app.use('/api/post',postRouter)
 
 
 // Default route for testing
