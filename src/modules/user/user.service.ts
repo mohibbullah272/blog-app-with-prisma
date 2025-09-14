@@ -12,6 +12,23 @@ try {
 }
 }
 
+const getMe = async(id:number)=>{
+    try {
+        const result = await prisma.users.findUnique({
+            where:{
+                id
+            },
+            include:{
+                posts:true
+            }
+        })
+        return result
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 export const userService ={
-    createUser
+    createUser,
+    getMe
 }
